@@ -1,0 +1,91 @@
+{
+  "playlists": [
+    {
+      "id": "relax",
+      "name": "Relax",
+      "description": "Pokojná hudba na pozadie",
+      "color": "#7c3aed",
+      "tracks": [
+        {
+          "id": "r1",
+          "title": "Morning Calm",
+          "artist": "Demo",
+          "duration": "6:12",
+          "url": "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"
+        },
+        {
+          "id": "r2",
+          "title": "Soft Waves",
+          "artist": "Demo",
+          "duration": "5:48",
+          "url": "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3"
+        },
+        {
+          "id": "r3",
+          "title": "Evening Glow",
+          "artist": "Demo",
+          "duration": "7:01",
+          "url": "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3"
+        }
+      ]
+    },
+    {
+      "id": "lounge",
+      "name": "Lounge",
+      "description": "Jemný lounge mix",
+      "color": "#0891b2",
+      "tracks": [
+        {
+          "id": "l1",
+          "title": "City Lights",
+          "artist": "Demo",
+          "duration": "6:30",
+          "url": "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3"
+        },
+        {
+          "id": "l2",
+          "title": "Midnight Drive",
+          "artist": "Demo",
+          "duration": "5:55",
+          "url": "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-5.mp3"
+        },
+        {
+          "id": "l3",
+          "title": "Velvet Room",
+          "artist": "Demo",
+          "duration": "6:44",
+          "url": "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-6.mp3"
+        }
+      ]
+    },
+    {
+      "id": "energy",
+      "name": "Energia",
+      "description": "Živší rytmus",
+      "color": "#ea580c",
+      "tracks": [
+        {
+          "id": "e1",
+          "title": "Pulse",
+          "artist": "Demo",
+          "duration": "5:20",
+          "url": "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-7.mp3"
+        },
+        {
+          "id": "e2",
+          "title": "Rush Hour",
+          "artist": "Demo",
+          "duration": "6:08",
+          "url": "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-8.mp3"
+        },
+        {
+          "id": "e3",
+          "title": "Neon Beat",
+          "artist": "Demo",
+          "duration": "5:37",
+          "url": "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-9.mp3"
+        }
+      ]
+    }
+  ]
+}

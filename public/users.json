@@ -1,0 +1,34 @@
+{
+  "users": [
+    {
+      "id": "guest",
+      "name": "Hosť",
+      "role": "client",
+      "avatar": "👤",
+      "color": "#7c3aed",
+      "defaultPlaylistId": "relax",
+      "playlistIds": ["relax", "lounge"],
+      "campaignIds": []
+    },
+    {
+      "id": "recepcia",
+      "name": "Recepcia",
+      "role": "staff",
+      "avatar": "🏨",
+      "color": "#0891b2",
+      "defaultPlaylistId": "lounge",
+      "playlistIds": ["relax", "lounge", "energy"],
+      "campaignIds": null
+    },
+    {
+      "id": "admin",
+      "name": "Administrátor",
+      "role": "admin",
+      "avatar": "🎧",
+      "color": "#ea580c",
+      "defaultPlaylistId": "energy",
+      "playlistIds": null,
+      "campaignIds": null
+    }
+  ]
+}
