@@ -4,6 +4,7 @@ import {
   IconPause,
   IconPlay,
   IconPrev,
+  IconShuffle,
   IconVolume,
 } from "./Icons";
 
@@ -14,12 +15,14 @@ type PlayerBarProps = {
   duration: number;
   volume: number;
   muted: boolean;
+  shuffle?: boolean;
   onTogglePlay: () => void;
   onPrev: () => void;
   onNext: () => void;
   onSeek: (ratio: number) => void;
   onVolumeChange: (value: number) => void;
   onToggleMute: () => void;
+  onToggleShuffle?: () => void;
 };
 
 function formatTime(seconds: number): string {
@@ -36,12 +39,14 @@ export function PlayerBar({
   duration,
   volume,
   muted,
+  shuffle = false,
   onTogglePlay,
   onPrev,
   onNext,
   onSeek,
   onVolumeChange,
   onToggleMute,
+  onToggleShuffle,
 }: PlayerBarProps) {
   const progress = duration > 0 ? (currentTime / duration) * 100 : 0;
 
@@ -103,6 +108,18 @@ export function PlayerBar({
         >
           <IconNext size={28} />
         </button>
+
+        {onToggleShuffle && (
+          <button
+            type="button"
+            className={`ctrl ctrl--ghost ctrl--shuffle ${shuffle ? "ctrl--shuffle-active" : ""}`}
+            aria-label={shuffle ? "Vypnúť náhodné prehrávanie" : "Zapnúť náhodné prehrávanie"}
+            aria-pressed={shuffle}
+            onClick={onToggleShuffle}
+          >
+            <IconShuffle size={22} />
+          </button>
+        )}
       </div>
 
       <div className="player-bar__volume">

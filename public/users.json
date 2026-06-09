@@ -6,8 +6,8 @@
       "role": "client",
       "avatar": "👤",
       "color": "#7c3aed",
-      "defaultPlaylistId": "relax",
-      "playlistIds": ["relax", "lounge"],
+      "defaultPlaylistId": "",
+      "playlistIds": [],
       "campaignIds": []
     },
     {
@@ -16,8 +16,8 @@
       "role": "staff",
       "avatar": "🏨",
       "color": "#0891b2",
-      "defaultPlaylistId": "lounge",
-      "playlistIds": ["relax", "lounge", "energy"],
+      "defaultPlaylistId": "",
+      "playlistIds": null,
       "campaignIds": null
     },
     {
@@ -26,7 +26,7 @@
       "role": "admin",
       "avatar": "🎧",
       "color": "#ea580c",
-      "defaultPlaylistId": "energy",
+      "defaultPlaylistId": "",
       "playlistIds": null,
       "campaignIds": null
     }

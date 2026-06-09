@@ -1,0 +1,21 @@
+services:
+  icecast:
+    image: pltnk/icecast2:latest
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      ICECAST_SOURCE_PASSWORD: ${ICECAST_SOURCE_PASSWORD:-hackme}
+      ICECAST_ADMIN_PASSWORD: ${ICECAST_ADMIN_PASSWORD:-adminpass}
+      ICECAST_RELAY_PASSWORD: ${ICECAST_RELAY_PASSWORD:-relaypass}
+      ICECAST_HOSTNAME: ${ICECAST_HOSTNAME:-localhost}
+
+  encoder:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      - icecast
+    environment:
+      STREAM_ENCODER_URL: ${STREAM_ENCODER_URL}
+      ICECAST_URL: icecast://source:${ICECAST_SOURCE_PASSWORD:-hackme}@icecast:8000/live
+      POLL_MS: ${POLL_MS:-2000}

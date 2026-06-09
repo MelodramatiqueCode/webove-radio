@@ -1,0 +1,12 @@
+[
+  {
+    "userId": "recepcia",
+    "email": "recepcia@firma.sk",
+    "password": "ZMENIT-HESLO"
+  },
+  {
+    "userId": "admin",
+    "email": "admin@firma.sk",
+    "password": "ZMENIT-HESLO"
+  }
+]

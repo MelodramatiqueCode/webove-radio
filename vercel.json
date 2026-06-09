@@ -2,5 +2,27 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "framework": "vite",
-  "rewrites": [{ "source": "/((?!assets/).*)", "destination": "/index.html" }]
+  "functions": {
+    "api/library.ts": {
+      "maxDuration": 60
+    },
+    "api/announcements.ts": {
+      "maxDuration": 60
+    },
+    "api/campaigns.ts": {
+      "maxDuration": 60
+    },
+    "api/marketplace.ts": {
+      "maxDuration": 60
+    },
+    "api/spotify.ts": {
+      "maxDuration": 30
+    },
+    "api/spotify-callback.ts": {
+      "maxDuration": 30
+    }
+  },
+  "rewrites": [
+    { "source": "/((?!api/)(?!assets/)(?!@)(?!src/)(?!node_modules/)(?!.*\\.).*)", "destination": "/index.html" }
+  ]
 }

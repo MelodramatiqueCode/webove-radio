@@ -13,7 +13,7 @@ export function UserBadge({ user, onSwitch }: UserBadgeProps) {
       className="user-badge"
       style={{ ["--user-color" as string]: user.color }}
       onClick={onSwitch}
-      aria-label={`Prepnúť používateľa, aktuálne ${user.name}`}
+      aria-label={`Odhlásiť používateľa ${user.name}`}
     >
       <span className="user-badge__avatar" aria-hidden>
         {user.avatar}
@@ -23,7 +23,7 @@ export function UserBadge({ user, onSwitch }: UserBadgeProps) {
         <span className="user-badge__role">{ROLE_LABELS[user.role]}</span>
       </span>
       <span className="user-badge__switch" aria-hidden>
-        Zmeniť
+        Odhlásiť
       </span>
     </button>
   );

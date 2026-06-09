@@ -7,6 +7,7 @@ const DEFAULT_PREFS: UserPrefs = {
   volume: 0.85,
   playlistId: null,
   muted: false,
+  shuffle: false,
 };
 
 export function getStoredUserId(): string | null {
@@ -59,9 +60,17 @@ export function filterPlaylistsForUser(
   playlists: import("../types").Playlist[],
   user: User,
 ): import("../types").Playlist[] {
-  if (!user.playlistIds) return playlists;
+  const personal = playlists.filter(
+    (p) => p.ownerId === user.id || p.id.startsWith(`my-${user.id}-`),
+  );
+  if (!user.playlistIds) {
+    return playlists;
+  }
   const allowed = new Set(user.playlistIds);
-  return playlists.filter((p) => allowed.has(p.id));
+  const shared = playlists.filter((p) => allowed.has(p.id));
+  const map = new Map<string, import("../types").Playlist>();
+  for (const p of [...shared, ...personal]) map.set(p.id, p);
+  return [...map.values()];
 }
 
 export function filterCampaignsForUser(
@@ -69,6 +78,8 @@ export function filterCampaignsForUser(
   user: User,
 ): import("../types").Campaign[] {
   const active = campaigns.filter((c) => c.active !== false);
+  // Admin a staff kampane spravujú — vidia vždy všetky.
+  if (user.role === "admin" || user.role === "staff") return active;
   if (user.campaignIds === undefined || user.campaignIds === null) return active;
   if (user.campaignIds.length === 0) return [];
   const allowed = new Set(user.campaignIds);
@@ -76,6 +87,7 @@ export function filterCampaignsForUser(
 }
 
 export function userCanAccessCampaigns(user: User): boolean {
+  if (user.role === "admin" || user.role === "staff") return true;
   if (user.campaignIds === undefined || user.campaignIds === null) return true;
   return user.campaignIds.length > 0;
 }
@@ -85,3 +97,112 @@ export const ROLE_LABELS: Record<User["role"], string> = {
   staff: "Personál",
   admin: "Admin",
 };
+
+const AUTO_PLAY_PREFIX = "webove-radio:auto-play:";
+const PLAYS_PER_HOUR_PREFIX = "webove-radio:plays-per-hour:";
+
+export function getAutoPlayEnabled(userId: string, defaultEnabled: boolean): boolean {
+  try {
+    const raw = localStorage.getItem(`${AUTO_PLAY_PREFIX}${userId}`);
+    if (raw === null) return defaultEnabled;
+    return raw === "1";
+  } catch {
+    return defaultEnabled;
+  }
+}
+
+export function setAutoPlayEnabled(userId: string, enabled: boolean): void {
+  try {
+    localStorage.setItem(`${AUTO_PLAY_PREFIX}${userId}`, enabled ? "1" : "0");
+  } catch {
+    /* ignore */
+  }
+}
+
+export function canForceCampaignPlay(user: User): boolean {
+  return user.role === "staff" || user.role === "admin";
+}
+
+export function getPlaysPerHour(userId: string, defaultValue: number): number {
+  try {
+    const raw = localStorage.getItem(`${PLAYS_PER_HOUR_PREFIX}${userId}`);
+    if (raw === null) return defaultValue;
+    const n = Number(raw);
+    if (!Number.isFinite(n) || n < 1) return defaultValue;
+    return Math.min(60, Math.round(n));
+  } catch {
+    return defaultValue;
+  }
+}
+
+export function setPlaysPerHour(userId: string, value: number): void {
+  try {
+    localStorage.setItem(
+      `${PLAYS_PER_HOUR_PREFIX}${userId}`,
+      String(Math.min(60, Math.max(1, Math.round(value)))),
+    );
+  } catch {
+    /* ignore */
+  }
+}
+
+const RESUME_PREFIX = "webove-radio:resume:";
+
+export type ResumePlayback = {
+  playlistId: string;
+  trackId: string;
+  currentTime: number;
+};
+
+export function getResumePlayback(userId: string): ResumePlayback | null {
+  try {
+    const raw = localStorage.getItem(`${RESUME_PREFIX}${userId}`);
+    if (!raw) return null;
+    const v = JSON.parse(raw) as ResumePlayback;
+    if (!v?.playlistId || !v?.trackId) return null;
+    return { ...v, currentTime: Number(v.currentTime) || 0 };
+  } catch {
+    return null;
+  }
+}
+
+export function setResumePlayback(userId: string, value: ResumePlayback): void {
+  try {
+    localStorage.setItem(`${RESUME_PREFIX}${userId}`, JSON.stringify(value));
+  } catch {
+    /* ignore */
+  }
+}
+
+export function clearResumePlayback(userId: string): void {
+  try {
+    localStorage.removeItem(`${RESUME_PREFIX}${userId}`);
+  } catch {
+    /* ignore */
+  }
+}
+
+const MAX_PER_BREAK_PREFIX = "webove-radio:max-per-break:";
+
+export function getMaxPerBreak(userId: string, defaultValue: number): number {
+  try {
+    const raw = localStorage.getItem(`${MAX_PER_BREAK_PREFIX}${userId}`);
+    if (raw === null) return defaultValue;
+    const n = Number(raw);
+    if (!Number.isFinite(n) || n < 1) return defaultValue;
+    return Math.min(10, Math.round(n));
+  } catch {
+    return defaultValue;
+  }
+}
+
+export function setMaxPerBreak(userId: string, value: number): void {
+  try {
+    localStorage.setItem(
+      `${MAX_PER_BREAK_PREFIX}${userId}`,
+      String(Math.min(10, Math.max(1, Math.round(value)))),
+    );
+  } catch {
+    /* ignore */
+  }
+}

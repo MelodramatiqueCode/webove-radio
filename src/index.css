@@ -192,6 +192,17 @@ input[type="range"]::-webkit-slider-thumb {
   box-shadow: 0 0 10px #fbbf24;
 }
 
+.status-pill--announcement {
+  color: #7dd3fc;
+  border-color: rgba(125, 211, 252, 0.35);
+  background: rgba(14, 165, 233, 0.15);
+}
+
+.status-pill--announcement.status-pill--live .status-pill__dot {
+  background: #38bdf8;
+  box-shadow: 0 0 10px #38bdf8;
+}
+
 /* Tabs Hudba / Kampane */
 .tab-nav {
   display: flex;
@@ -835,6 +846,144 @@ input[type="range"]::-webkit-slider-thumb {
   font-variant-numeric: tabular-nums;
 }
 
+.campaign-row--blocked {
+  opacity: 0.45;
+}
+
+.campaign-row__schedule {
+  display: block;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  margin-top: 0.2rem;
+}
+
+.schedule-panel {
+  display: grid;
+  gap: 0.75rem;
+  padding: 1rem;
+  margin-bottom: 0.75rem;
+  border-radius: 1rem;
+  background: rgba(245, 158, 11, 0.08);
+  border: 1px solid rgba(245, 158, 11, 0.2);
+}
+
+.schedule-panel__clock {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem 1rem;
+}
+
+.schedule-panel__time {
+  font-size: 1.75rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+.schedule-panel__date {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  text-transform: capitalize;
+}
+
+.schedule-panel__tz {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.schedule-panel__active {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #fcd34d;
+}
+
+.schedule-panel__autoplay-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.schedule-panel__autoplay {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  font-size: 0.85rem;
+  color: rgba(248, 246, 255, 0.85);
+  cursor: pointer;
+}
+
+.schedule-panel__autoplay input {
+  width: 1.1rem;
+  height: 1.1rem;
+  margin-top: 0.15rem;
+  accent-color: #f59e0b;
+  flex-shrink: 0;
+}
+
+.schedule-panel__frequency {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.schedule-panel__frequency--off {
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.schedule-panel__frequency-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+}
+
+.schedule-panel__frequency-select {
+  font: inherit;
+  font-size: 1.1rem;
+  font-weight: 600;
+  padding: 0.85rem 1rem;
+  border-radius: 0.85rem;
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  background: rgba(0, 0, 0, 0.25);
+  color: #fcd34d;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.schedule-panel__frequency-hint {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.schedule-badge {
+  display: inline-block;
+  margin-top: 0.35rem;
+  font-size: 0.68rem;
+  font-weight: 600;
+  padding: 0.2rem 0.5rem;
+  border-radius: 999px;
+}
+
+.schedule-badge--always {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-muted);
+}
+
+.schedule-badge--active {
+  background: rgba(134, 239, 172, 0.15);
+  color: #86efac;
+}
+
+.schedule-badge--inactive {
+  background: rgba(248, 113, 113, 0.12);
+  color: #fca5a5;
+}
+
 /* Player bar */
 .player-bar {
   display: grid;
@@ -956,6 +1105,18 @@ input[type="range"]::-webkit-slider-thumb {
   flex-shrink: 0;
 }
 
+.ctrl--shuffle {
+  width: 2.75rem;
+  height: 2.75rem;
+  margin-left: 0.25rem;
+}
+
+.ctrl--shuffle-active {
+  color: var(--accent);
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+  background: color-mix(in srgb, var(--accent) 12%, var(--surface));
+}
+
 .player-bar__volume {
   display: flex;
   align-items: center;
@@ -1068,6 +1229,161 @@ input[type="range"]::-webkit-slider-thumb {
   max-width: 360px;
   margin-left: auto;
   margin-right: auto;
+}
+
+.user-screen__inner--narrow {
+  max-width: 400px;
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  width: 100%;
+}
+
+.login-form__field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  text-align: left;
+}
+
+.login-form__field span {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+}
+
+.login-form__field input {
+  font: inherit;
+  font-size: 1.05rem;
+  padding: 0.95rem 1rem;
+  border-radius: 0.85rem;
+  border: 1px solid var(--border);
+  background: rgba(0, 0, 0, 0.25);
+  color: inherit;
+  outline: none;
+}
+
+.login-form__field input:focus {
+  border-color: color-mix(in srgb, var(--accent) 60%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 20%, transparent);
+}
+
+.login-form__error {
+  margin: 0;
+  padding: 0.75rem 1rem;
+  border-radius: 0.75rem;
+  background: rgba(248, 113, 113, 0.12);
+  color: #fca5a5;
+  font-size: 0.9rem;
+}
+
+.login-form__submit {
+  font: inherit;
+  font-weight: 700;
+  font-size: 1.05rem;
+  padding: 1rem 1.25rem;
+  border-radius: 0.85rem;
+  border: none;
+  background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 70%, #fff));
+  color: #fff;
+  cursor: pointer;
+  touch-action: manipulation;
+  margin-top: 0.25rem;
+}
+
+.login-form__submit:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.login-form__submit:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.login-form--spotify-first {
+  margin-bottom: 0.25rem;
+}
+
+.login-form__spotify {
+  font: inherit;
+  font-weight: 700;
+  font-size: 1.05rem;
+  padding: 1rem 1.25rem;
+  border-radius: 0.85rem;
+  border: none;
+  background: #1db954;
+  color: #fff;
+  cursor: pointer;
+  touch-action: manipulation;
+  width: 100%;
+}
+
+.login-form__spotify:hover:not(:disabled) {
+  background: #1ed760;
+}
+
+.login-form__spotify:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.login-form__spotify:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.login-form__hint {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  text-align: center;
+  line-height: 1.45;
+}
+
+.login-form__hint--warn {
+  padding: 0.75rem 1rem;
+  border-radius: 0.75rem;
+  background: rgba(245, 158, 11, 0.12);
+  color: #fcd34d;
+}
+
+.login-form__divider {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0.5rem 0;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.login-form__divider::before,
+.login-form__divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+.login-form__link-btn {
+  font: inherit;
+  font-size: 0.95rem;
+  padding: 0.75rem 1rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  width: 100%;
+}
+
+.login-form__link-btn:hover {
+  border-color: color-mix(in srgb, var(--accent) 40%, transparent);
 }
 
 .user-grid {
@@ -1192,4 +1508,1155 @@ input[type="range"]::-webkit-slider-thumb {
     width: 100%;
     justify-content: space-between;
   }
+}
+
+/* Compliance hub */
+.tab-nav__btn--alert {
+  position: relative;
+}
+
+.tab-nav__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #f87171;
+  box-shadow: 0 0 0 2px rgba(248, 113, 113, 0.35);
+}
+
+.compliance-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  padding: 0.65rem 0.85rem;
+  margin-bottom: 0.35rem;
+  border-radius: 0.75rem;
+  background: rgba(248, 113, 113, 0.12);
+  border: 1px solid rgba(248, 113, 113, 0.35);
+  font-size: 0.85rem;
+}
+
+.compliance-banner p {
+  margin: 0;
+}
+
+.content--compliance {
+  grid-template-columns: 1fr !important;
+  grid-template-rows: minmax(0, 1fr) !important;
+}
+
+.content--compliance .content__body {
+  grid-template-columns: 1fr;
+  overflow-y: auto;
+}
+
+.content__body--music .my-music-embed {
+  grid-column: 1 / -1;
+}
+
+.content__body--music .my-music-empty-hint {
+  grid-column: 1 / -1;
+}
+
+.my-music-embed {
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  background: color-mix(in srgb, var(--surface) 92%, var(--accent) 8%);
+  overflow: hidden;
+}
+
+.my-music-embed__toggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.85rem 1.1rem;
+  border: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+}
+
+.my-music-embed__toggle:hover {
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
+}
+
+.my-music-embed__meta {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.my-music-embed__body {
+  padding: 0 1rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.my-music-embed__body .compliance-card {
+  margin: 0;
+}
+
+.my-music-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.5rem;
+}
+
+.my-music-section-head .compliance-card__title {
+  margin: 0;
+}
+
+.my-music-bulk-list {
+  margin-top: 0.5rem;
+}
+
+.my-music-progress {
+  font-weight: 500;
+  color: var(--accent);
+}
+
+.my-music-playlists {
+  margin-top: 0.75rem;
+}
+
+.my-music-empty-hint {
+  padding: 0.5rem 0.25rem 1rem;
+}
+
+.spotify-panel--hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.spotify-connect-btn {
+  background: #1db954;
+}
+
+.spotify-playlist-item__meta {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.spotify-playlist-item__cover {
+  width: 48px;
+  height: 48px;
+  border-radius: 6px;
+  object-fit: cover;
+}
+
+.spotify-playlist-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.spotify-playlist-item {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.5rem;
+}
+
+.spotify-playlist-item--expanded {
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 0.75rem;
+  padding: 0.5rem;
+}
+
+.spotify-playlist-item__toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  width: 100%;
+  padding: 0.35rem 0.25rem;
+  border: none;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.spotify-playlist-item__chevron {
+  width: 1rem;
+  flex-shrink: 0;
+  color: var(--text-muted);
+  font-size: 0.75rem;
+}
+
+.spotify-playlist-item__body {
+  padding: 0 0.25rem 0.5rem 1.65rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.spotify-playlist-item__description {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  line-height: 1.45;
+  white-space: pre-wrap;
+}
+
+.spotify-playlist-item__actions {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.spotify-playlist-item__quick {
+  padding-left: 1.65rem;
+}
+
+.spotify-playlists-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.5rem;
+}
+
+.spotify-track-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.spotify-track-item {
+  display: grid;
+  grid-template-columns: 1.75rem 36px 1fr auto auto auto;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.25rem;
+  border-radius: 0.5rem;
+}
+
+.spotify-track-item:hover {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.spotify-track-item__index {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.spotify-track-item__cover {
+  width: 36px;
+  height: 36px;
+  border-radius: 4px;
+  object-fit: cover;
+}
+
+.spotify-track-item__meta {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.spotify-track-item__meta strong {
+  font-size: 0.85rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.spotify-track-item__duration {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.spotify-track-item__play {
+  width: 32px;
+  height: 32px;
+  font-size: 0.7rem;
+}
+
+.spotify-track-item__play-from {
+  padding: 0.25rem 0.45rem;
+  font-size: 0.85rem;
+}
+
+.spotify-load-more {
+  display: flex;
+  justify-content: center;
+  padding-top: 0.35rem;
+}
+
+.spotify-now-playing__body {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  flex-wrap: wrap;
+}
+
+.spotify-now-playing__cover {
+  width: 64px;
+  height: 64px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.spotify-now-playing__meta {
+  flex: 1 1 12rem;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.spotify-now-playing__controls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.spotify-control-btn {
+  font-size: 1.1rem;
+  line-height: 1;
+  padding: 0.35rem 0.55rem;
+}
+
+.spotify-up-next {
+  margin-top: 0.65rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.65rem;
+  align-items: center;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.spotify-up-next__label {
+  font-weight: 600;
+  color: var(--text);
+}
+
+.spotify-up-next__item {
+  padding: 0.15rem 0.45rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+@media (max-width: 640px) {
+  .spotify-track-item {
+    grid-template-columns: 1.5rem 32px 1fr auto;
+  }
+
+  .spotify-track-item__play-from {
+    display: none;
+  }
+}
+
+.compliance-panel {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  min-height: 0;
+  padding-bottom: 0.5rem;
+}
+
+.compliance-panel__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.compliance-panel__title {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.compliance-panel__subtitle {
+  margin: 0.2rem 0 0;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.compliance-panel__hint {
+  margin: 0 0 0.75rem;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.compliance-panel__hint--admin {
+  margin-top: 0.5rem;
+}
+
+.compliance-panel__message {
+  margin: 0;
+  padding: 0.55rem 0.75rem;
+  border-radius: 0.65rem;
+  background: rgba(34, 197, 94, 0.12);
+  border: 1px solid rgba(34, 197, 94, 0.35);
+  font-size: 0.85rem;
+}
+
+.compliance-badge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.35rem 0.65rem;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.compliance-badge--incomplete {
+  background: rgba(248, 113, 113, 0.15);
+  color: #fca5a5;
+}
+
+.compliance-badge--ready_pending {
+  background: rgba(245, 158, 11, 0.18);
+  color: #fcd34d;
+}
+
+.compliance-badge--approved {
+  background: rgba(34, 197, 94, 0.18);
+  color: #86efac;
+}
+
+.compliance-badge--blocked {
+  background: rgba(127, 29, 29, 0.35);
+  color: #fecaca;
+}
+
+.compliance-steps {
+  display: flex;
+  gap: 0.35rem;
+  flex-wrap: wrap;
+}
+
+.compliance-steps__btn {
+  flex: 1;
+  min-width: 4.5rem;
+  padding: 0.45rem 0.55rem;
+  border-radius: 0.65rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.compliance-steps__btn--active {
+  color: #fff;
+  background: color-mix(in srgb, var(--accent) 30%, transparent);
+  border-color: color-mix(in srgb, var(--accent) 50%, transparent);
+}
+
+.compliance-steps__btn--done:not(.compliance-steps__btn--active) {
+  color: rgba(248, 246, 255, 0.75);
+}
+
+.compliance-card {
+  padding: 1rem;
+  border-radius: 1rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.compliance-card--admin {
+  border-color: rgba(234, 88, 12, 0.35);
+}
+
+.compliance-card__title {
+  margin: 0 0 0.75rem;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.compliance-card__actions {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-top: 1rem;
+}
+
+.compliance-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.compliance-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.compliance-field--inline {
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 0.55rem;
+  color: #f8f6ff;
+}
+
+.compliance-field input[type="text"],
+.compliance-field input[type="number"],
+.compliance-field select {
+  padding: 0.65rem 0.75rem;
+  border-radius: 0.65rem;
+  border: 1px solid var(--border);
+  background: rgba(0, 0, 0, 0.25);
+  color: #f8f6ff;
+  font: inherit;
+}
+
+.compliance-field input[type="checkbox"] {
+  width: 1.1rem;
+  height: 1.1rem;
+  margin-top: 0.1rem;
+  flex-shrink: 0;
+}
+
+.compliance-options {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.compliance-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  padding: 0.65rem 0.75rem;
+  border-radius: 0.65rem;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border);
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+
+.compliance-option input {
+  margin-top: 0.15rem;
+  flex-shrink: 0;
+}
+
+.compliance-rec-list,
+.compliance-contract-list,
+.compliance-admin-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.compliance-rec-item,
+.compliance-contract {
+  padding: 0.75rem;
+  border-radius: 0.75rem;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border);
+}
+
+.compliance-rec-item p {
+  margin: 0.35rem 0 0;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
+.compliance-rec-item__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.compliance-rec-item__provider {
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 0.15rem 0.45rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-muted);
+}
+
+.compliance-link {
+  display: inline-block;
+  margin-top: 0.45rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: color-mix(in srgb, var(--accent) 85%, #fff);
+  text-decoration: none;
+}
+
+.compliance-hints {
+  margin-top: 0.85rem;
+  padding: 0.75rem;
+  border-radius: 0.75rem;
+  background: rgba(245, 158, 11, 0.08);
+  border: 1px solid rgba(245, 158, 11, 0.25);
+  font-size: 0.82rem;
+}
+
+.compliance-hints__title {
+  margin: 0 0 0.35rem;
+  font-weight: 700;
+  color: #fcd34d;
+}
+
+.compliance-hints ul {
+  margin: 0;
+  padding-left: 1.1rem;
+  color: var(--text-muted);
+}
+
+.compliance-progress {
+  margin: 0 0 0.75rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.compliance-contract__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.65rem;
+}
+
+.compliance-contract__status {
+  display: block;
+  margin-top: 0.2rem;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.compliance-contract__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+  margin-top: 0.65rem;
+}
+
+.compliance-contract__date {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.compliance-admin-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  padding: 0.65rem 0.75rem;
+  border-radius: 0.65rem;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border);
+}
+
+.compliance-admin-item span {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.compliance-admin-item__status {
+  margin-top: 0.15rem;
+}
+
+.compliance-admin-item__actions {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.ghost-btn {
+  padding: 0.55rem 0.85rem;
+  border-radius: 0.65rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--border);
+}
+
+.ghost-btn--danger {
+  color: #fca5a5;
+  border-color: rgba(248, 113, 113, 0.35);
+}
+
+.ghost-btn--active {
+  border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+  color: var(--text);
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+}
+
+.play-all-btn--sm {
+  padding: 0.45rem 0.75rem;
+  font-size: 0.8rem;
+}
+
+.shell--listen {
+  max-width: 720px;
+}
+
+.content--listen {
+  grid-template-columns: 1fr !important;
+  grid-template-rows: auto 1fr !important;
+}
+
+.listen-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  padding: 0.5rem 0;
+}
+
+.listen-info__hint {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.listen-info__hint code,
+.listen-url {
+  display: block;
+  margin-top: 0.35rem;
+  padding: 0.55rem 0.75rem;
+  border-radius: 0.65rem;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--border);
+  font-size: 0.78rem;
+  word-break: break-all;
+}
+
+.listen-info__error {
+  margin: 0;
+  color: #fca5a5;
+  font-size: 0.85rem;
+}
+
+.listen-info__meta {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.compliance-form--inline {
+  flex-direction: row;
+  flex-wrap: wrap;
+}
+
+.compliance-form--inline .compliance-field {
+  flex: 1;
+  min-width: 8rem;
+}
+
+.compliance-card--report {
+  margin-top: 0.25rem;
+}
+
+.compliance-contract__file {
+  font-size: 0.78rem;
+  color: #86efac;
+}
+
+.compliance-report-preview {
+  overflow-x: auto;
+  margin-bottom: 0.75rem;
+  border-radius: 0.65rem;
+  border: 1px solid var(--border);
+}
+
+.compliance-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.78rem;
+}
+
+.compliance-table th,
+.compliance-table td {
+  padding: 0.45rem 0.55rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+
+.compliance-table th {
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.dashboard-grid {
+  display: grid;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+@media (min-width: 768px) {
+  .dashboard-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.dashboard-card {
+  margin-bottom: 0;
+  height: 100%;
+}
+
+.dashboard-stat-list {
+  list-style: none;
+  margin: 0 0 0.75rem;
+  padding: 0;
+}
+
+.dashboard-stat-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.45rem 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.88rem;
+}
+
+.dashboard-stat-list strong {
+  font-variant-numeric: tabular-nums;
+}
+
+.dashboard-actions {
+  flex-wrap: wrap;
+}
+
+/* Sieť prevádzok */
+.network-panel {
+  margin-bottom: 1.5rem;
+}
+
+.network-panel__title {
+  margin: 0 0 0.35rem;
+  font-size: 1.15rem;
+}
+
+.network-panel__hint {
+  margin: 0 0 1rem;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+.network-panel__error {
+  color: #f87171;
+  font-size: 0.9rem;
+}
+
+.network-panel__msg {
+  color: #86efac;
+  font-size: 0.9rem;
+}
+
+.network-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+}
+
+.network-stats--ok {
+  color: #86efac;
+}
+
+.network-map {
+  height: 320px;
+  width: 100%;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  margin-bottom: 1.25rem;
+  z-index: 0;
+}
+
+.network-section {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+
+.network-section h3 {
+  margin: 0 0 0.75rem;
+  font-size: 1rem;
+}
+
+.network-form-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.network-form-row select,
+.network-form-row input {
+  flex: 1;
+  min-width: 140px;
+}
+
+.network-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin-bottom: 0.75rem;
+  font-size: 0.88rem;
+}
+
+.network-field input,
+.network-field textarea,
+.network-field select {
+  width: 100%;
+  padding: 0.5rem 0.65rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: inherit;
+}
+
+.network-field select[multiple] {
+  min-height: 120px;
+}
+
+.network-check {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+  font-size: 0.88rem;
+}
+
+.network-token-box {
+  margin-top: 0.75rem;
+  padding: 0.75rem;
+  border-radius: 8px;
+  background: rgba(124, 58, 237, 0.12);
+  border: 1px solid var(--border);
+}
+
+.network-token-box textarea {
+  width: 100%;
+  font-family: monospace;
+  font-size: 0.75rem;
+}
+
+.network-device-list,
+.network-assign-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.network-device-list li,
+.network-assign-list li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  align-items: center;
+  padding: 0.55rem 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.88rem;
+}
+
+.network-device__status {
+  text-transform: uppercase;
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.network-device--online .network-device__status {
+  color: #86efac;
+}
+
+.network-device--offline .network-device__status {
+  color: var(--muted);
+}
+
+.network-device--error .network-device__status {
+  color: #f87171;
+}
+
+.network-device__seen {
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.network-panel__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.network-panel__hint--warn {
+  color: #fbbf24;
+  border-left: 3px solid #f59e0b;
+  padding-left: 0.65rem;
+}
+
+.network-section--licensing {
+  border-top-color: rgba(124, 58, 237, 0.35);
+}
+
+.network-venue-license-list {
+  list-style: none;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  font-size: 0.88rem;
+}
+
+.network-venue-license-list li {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: 0.45rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.compliance-banner--content {
+  border-color: rgba(245, 158, 11, 0.45);
+  background: rgba(245, 158, 11, 0.08);
+}
+
+/* Spotify — vyhľadávanie, albumy, fronta, seek */
+.spotify-search__input {
+  width: 100%;
+  padding: 0.6rem 0.8rem;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: inherit;
+  font-size: 0.95rem;
+  margin-bottom: 0.75rem;
+}
+
+.spotify-search__input:focus {
+  outline: none;
+  border-color: #1db954;
+}
+
+.spotify-search__group {
+  margin-top: 0.75rem;
+}
+
+.spotify-search__group h4 {
+  margin: 0 0 0.4rem;
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+.spotify-artist-list,
+.spotify-album-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.spotify-artist-item,
+.spotify-album-item {
+  border-bottom: 1px solid var(--border);
+  padding: 0.4rem 0;
+}
+
+.spotify-album-item {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.spotify-album-item--saved {
+  display: block;
+}
+
+.spotify-album-item--saved > .spotify-playlist-item__toggle {
+  width: auto;
+  display: inline-flex;
+}
+
+.spotify-album-item--saved > .play-all-btn {
+  margin-left: 0.5rem;
+}
+
+.spotify-artist-item__avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.spotify-album-item__cover {
+  width: 42px;
+  height: 42px;
+  border-radius: 6px;
+  object-fit: cover;
+}
+
+.spotify-album-item__tracks {
+  margin-top: 0.5rem;
+}
+
+.spotify-section-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  background: none;
+  border: none;
+  padding: 0;
+  color: inherit;
+  cursor: pointer;
+  text-align: left;
+}
+
+.spotify-section-toggle .compliance-card__title {
+  margin: 0;
+}
+
+.spotify-progress {
+  margin-top: 0.65rem;
+  height: 8px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.12);
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.spotify-progress__fill {
+  height: 100%;
+  border-radius: 4px;
+  background: #1db954;
+  transition: width 0.2s linear;
+}
+
+.spotify-control-btn--active {
+  color: #1db954;
+  border-color: rgba(29, 185, 84, 0.6);
 }

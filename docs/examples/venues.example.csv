@@ -1,0 +1,6 @@
+externalId,name,address,city,lat,lng,region,clientId,tags
+prev-001,Prevádzka Nivy,Nivy centrum,Bratislava,48.1680,17.1280,BA,retail-demo,mall;food
+prev-002,Hotel Centrum,Hlavná 12,Bratislava,48.1486,17.1077,BA,hotel-demo,hotel;resto
+prev-003,Obchod Košice,Masarykova 15,Košice,48.7164,21.2611,KE,retail-demo,shop
+prev-004,Event Arena Žilina,Pod vozovňou 2,Žilina,49.2231,18.7395,ZA,events-demo,event
+prev-005,Kaviareň Trnava,Hlavná 5,Trnava,48.3774,17.5872,TT,retail-demo,food;cafe
